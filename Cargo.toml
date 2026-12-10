@@ -19,3 +19,7 @@ php5rand = { git = "https://github.com/diceroll123/php5rand" }
 lto = "fat"
 codegen-units = 1
 opt-level = 3
+# Stripping debug info on macOS with the Xcode 27 linker produces a
+# mis-aligned LINKEDIT string pool that macOS 27's dyld refuses to load
+# (rust-lang/rust#157750). Keep symbols until the toolchain fix lands.
+strip = false
